@@ -2,17 +2,17 @@ let time;
 let frameCountBuffer = 0;
 let fps = 0;
 
-const CANVAS_W = 1200;
-const CANVAS_H = 900;
+const CANVAS_W = 960;
+const CANVAS_H = 1024;
 
 const GRID_SIZE = 64;
 
 const BUTTON_OFFSET = 0;
-const BUTTON_W = GRID_SIZE*2;
-const BUTTON_H = GRID_SIZE*1;
-const BUTTON_X = GRID_SIZE*2;
-const BUTTON_Y = CANVAS_H-GRID_SIZE;
-const BUTTON_M = 24;
+const BUTTON_W = GRID_SIZE*3;
+const BUTTON_H = GRID_SIZE*2;
+const BUTTON_X = GRID_SIZE*1;
+const BUTTON_Y = CANVAS_H-GRID_SIZE*2;
+const BUTTON_M = GRID_SIZE*0.5;
 
 let connectButton, startButton, recordButton;
 
@@ -70,18 +70,18 @@ let peakVal = [];
 const PEAK_VIEW = 20;
 const AVE_R = 0.01;
 
-const LOG_W = GRID_SIZE*12;
+const LOG_W = CANVAS_W;
 const LOG_H = GRID_SIZE*4;
-const LOG_X = GRID_SIZE*2;
+const LOG_X = GRID_SIZE*0;
 const LOG_OFFSET = 10;
-const LOG_POINT_SIZE = 2;
+const LOG_POINT_SIZE = 4;
 const LOG_MOVE_X = 8;
 let logGraph = [
 	{
 		x: LOG_X,
 		y: GRID_SIZE*0,
 		width: LOG_W,
-		height: GRID_SIZE*10,
+		height: GRID_SIZE*8,
 		offset: GRID_SIZE*0,
 		max: 2000,
 		color: 'yellow',
@@ -101,11 +101,11 @@ let logGraph = [
 */
 ];
 
-const COUNT_TEXT_X = CANVAS_W-GRID_SIZE*1;
-const COUNT_TEXT_Y = GRID_SIZE*2;
+const COUNT_TEXT_X = GRID_SIZE*6;
+const COUNT_TEXT_Y = GRID_SIZE*10;
 const COUNT_TEXT_SIZE = GRID_SIZE*2;
-const RECORD_TEXT_X = CANVAS_W-GRID_SIZE*1;
-const RECORD_TEXT_Y = GRID_SIZE*6;
+const RECORD_TEXT_X = GRID_SIZE*6;
+const RECORD_TEXT_Y = GRID_SIZE*12;
 const RECORD_TEXT_SIZE = GRID_SIZE;
 
 const DEBUG = true;
@@ -147,11 +147,11 @@ function setup() {
 	drawIndex = 0;
 	logFlag = false;
 
-	startButton = buttonInit('start', BUTTON_W, BUTTON_H, BUTTON_X, BUTTON_Y);
+	startButton = buttonInit('start', BUTTON_W, BUTTON_H, BUTTON_X+BUTTON_M+BUTTON_W, BUTTON_Y);
 	startButton.mousePressed(startFn);
-	connectButton = buttonInit('connect', BUTTON_W, BUTTON_H, BUTTON_X+BUTTON_M+BUTTON_W, BUTTON_Y);
+	connectButton = buttonInit('connect', BUTTON_W, BUTTON_H, BUTTON_X, BUTTON_Y);
 	connectButton.mousePressed(connectFn);
-	recordButton = buttonInit('record', BUTTON_W, BUTTON_H, BUTTON_X+(BUTTON_M+BUTTON_W)*3, BUTTON_Y);
+	recordButton = buttonInit('record', BUTTON_W, BUTTON_H, BUTTON_X+(BUTTON_M+BUTTON_W)*2, BUTTON_Y);
 	recordButton.mousePressed(recordFn);
 
 //	setInterval(micFn, 10);
