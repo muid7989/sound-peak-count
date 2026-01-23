@@ -224,6 +224,7 @@ function successFn() {
 	micStartTime = millis();
 	timeCount = 0;
 	micFlag = MIC_START;
+	userStartAudio();
 	console.log(micInput);
 }
 function errorFn() {
